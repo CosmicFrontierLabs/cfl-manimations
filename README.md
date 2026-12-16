@@ -2,7 +2,7 @@
 
 [Manim](https://www.manim.community/) animations visualizing algorithms and concepts
 used in Cosmic Frontier Labs' tracking work — pointing error, ICP point-cloud alignment,
-MONOCLE fine-guidance tracking, and the zodiacal plate solver.
+MONOCLE fine-guidance tracking, the zodiacal plate solver, thermal control, and flight software data flow.
 
 ## Prerequisites
 
@@ -13,7 +13,7 @@ MONOCLE fine-guidance tracking, and the zodiacal plate solver.
   (Pango silently substitutes another face if they are missing). On Debian/Ubuntu:
   ```bash
   sudo apt-get install ffmpeg dvisvgm libcairo2-dev libpango1.0-dev \
-    fonts-noto-core fonts-dejavu-core \
+    fonts-noto-core fonts-dejavu-core inkscape \
     texlive texlive-latex-extra texlive-fonts-extra \
     texlive-latex-recommended texlive-science texlive-fonts-recommended tipa
   ```
@@ -121,6 +121,56 @@ this scene.
 
 ```bash
 uv run manim -pql thermal_control.py ThermalControl
+```
+
+### FSW data flow (`fsw-dataflow/`)
+
+Five scenes follow the flight process layout, with worked values moving along its
+links and callouts anchored to each process. The base figure is copied unchanged
+from aperture1-fsw `docs/plans/figures/fsw-architecture.svg` at commit
+`8d2c22758ff9220e466f88cd78539813a3166846`. Inkscape outlines its text and caches
+the static layout under `media/`; source paths and calculations remain in the
+scene docstrings. These scenes do not need LaTeX.
+
+`GyroToLos` follows gyro angular increments through stabilization, the conversion
+to rates over a control tick, and publication to astrometric propagation.
+
+```bash
+uv run manim -pql fsw-dataflow/gyro_los.py GyroToLos
+```
+
+`FgsFusion` transforms pixel offsets into camera and boresight angles, then follows
+camera measurements and gyro samples into the fused attitude.
+
+```bash
+uv run manim -pql fsw-dataflow/fgs_fusion.py FgsFusion
+```
+
+`AstrometryToAd` carries full-frame readout and exposure-centre timing through
+astrometry, P2S publication, comms and the spacecraft TCP link.
+
+```bash
+uv run manim -pql fsw-dataflow/astrometry_ad.py AstrometryToAd
+```
+
+`SpacecraftToHint` decodes a spacecraft timestamp and follows state through comms
+and conductor to the astrometric pointing hint.
+
+```bash
+uv run manim -pql fsw-dataflow/spacecraft_hint.py SpacecraftToHint
+```
+
+`GyroPhaseClock` follows gyro phase samples into personality, where counts unwrap,
+average and become a clock-period correction for the shared sync divider.
+
+```bash
+uv run manim -pql fsw-dataflow/gyro_phase_clock.py GyroPhaseClock
+```
+
+Render all five from the repo root:
+
+```bash
+uv run python fsw-dataflow/render_all.py --quality l
 ```
 
 ## Supporting Scripts (not manim scenes)
