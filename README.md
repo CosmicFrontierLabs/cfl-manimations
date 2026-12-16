@@ -162,8 +162,10 @@ and conductor to the astrometric pointing hint.
 uv run manim -pql fsw-dataflow/spacecraft_hint.py SpacecraftToHint
 ```
 
-`GyroPhaseClock` follows gyro phase samples into personality, where counts unwrap,
-average and become a clock-period correction for the shared sync divider.
+`GyroPhaseClock` follows gyro phase samples through unwrapping, averaging and a
+bounded PI step to a verified PWM1 period write. It shows the shared FSM/gyro
+divider moving both syncs, the phase error shrinking, and adjacent-period dither
+holding the fractional clock rate.
 
 ```bash
 uv run manim -pql fsw-dataflow/gyro_phase_clock.py GyroPhaseClock
