@@ -22,6 +22,13 @@ the `tracking-test-bench` repo so the animation tooling lives on its own.
 - Add dependencies with `uv add <pkg>` rather than hand-editing `pyproject.toml`.
 - Python version is pinned in `.python-version`.
 
+## Text rendering
+
+Every scene's `Text` goes through `textkit.ui_text`. Pango rounds glyph advances
+to whole pixels, so the helper lays text out at four times the size and scales
+it down to keep spacing even. Use Noto Sans for text and DejaVu Sans Mono for
+monospaced values.
+
 ## Rendering Animations
 From the repo root:
 ```bash

@@ -6,14 +6,19 @@ select existing SVG polylines, including the camera-claim and command buses.
 """
 from pathlib import Path
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 
 import numpy as np
 from manim import (
-    Scene, ImageMobject, Text, VGroup, RoundedRectangle, VMobject, Line,
+    Scene, ImageMobject, VGroup, RoundedRectangle, VMobject, Line,
     FadeIn, FadeOut, Create, MoveAlongPath, TransformMatchingShapes,
     BackgroundRectangle, DOWN, config,
 )
+
+# Manim adds the scene directory; shared helpers live at the repository root.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from textkit import ui_text
 
 BG = "#1a1b26"
 INK = "#c0caf5"
@@ -51,7 +56,7 @@ ROUTES = {
 
 
 def label(value, size=22, color=INK):
-    return Text(value, font="DejaVu Sans", font_size=size, color=color)
+    return ui_text(value, font_size=size, color=color)
 
 
 class FlowScene(Scene):

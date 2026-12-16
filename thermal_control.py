@@ -29,7 +29,6 @@ import math
 import numpy as np
 from manim import (
     BLACK,
-    DEFAULT_FONT_SIZE,
     DOWN,
     GREY,
     LEFT,
@@ -50,17 +49,16 @@ from manim import (
     Rectangle,
     RoundedRectangle,
     Scene,
-    Text,
     Transform,
     TransformFromCopy,
     ValueTracker,
     VGroup,
     Write,
     always_redraw,
-    config,
     rate_functions,
-    tempconfig,
 )
+
+from textkit import MONO, ui_text
 
 # Palette shared with the tracking-test-bench dashboards.
 BLUE = "#7aa2f7"
@@ -189,29 +187,8 @@ def simulate(setpoint_c, kp, ki, minutes, cap_pct=None, hold_when_clipped=True, 
 # --------------------------------------------------------------------------
 
 
-FONT = "Noto Sans"
-MONO = "DejaVu Sans Mono"
 # Widest any single text run may be, in scene units; the frame is 14.2 wide.
 MAX_TEXT_W = 13.0
-
-
-# Pango rounds glyph advances to whole pixels at the size it is asked for, so
-# small text comes out with uneven letter spacing. Laying it out this many
-# times larger and shrinking the result keeps the spacing even.
-TEXT_OVERSAMPLE = 4
-
-
-def ui_text(text, **kw):
-    """Text in the scene's sans font; used directly and as the constructor
-    for axis numbers and DecimalNumber so every glyph comes from one face."""
-    kw.setdefault("font", FONT)
-    size = kw.pop("font_size", DEFAULT_FONT_SIZE)
-    # Pango wraps lines at the configured pixel width, so the oversampled
-    # layout needs a proportionally wider canvas or long captions fold.
-    canvas = {"pixel_width": config.pixel_width * TEXT_OVERSAMPLE * 2, "pixel_height": config.pixel_height * TEXT_OVERSAMPLE}
-    with tempconfig(canvas):
-        mob = Text(text, font_size=size * TEXT_OVERSAMPLE, **kw)
-    return mob.scale(1 / TEXT_OVERSAMPLE)
 
 
 def label(text, size=24, color=INK, **kw):
