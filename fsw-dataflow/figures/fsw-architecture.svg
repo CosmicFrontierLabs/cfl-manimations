@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1150" viewBox="0 0 1500 1150">
+<defs>
+<marker id="a7aa2f7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7aa2f7"/></marker>
+<marker id="s7aa2f7" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#7aa2f7"/></marker>
+<marker id="a9ece6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ece6a"/></marker>
+<marker id="s9ece6a" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#9ece6a"/></marker>
+<marker id="af7768e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f7768e"/></marker>
+<marker id="sf7768e" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#f7768e"/></marker>
+<marker id="ae0af68" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e0af68"/></marker>
+<marker id="se0af68" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#e0af68"/></marker>
+<marker id="abb9af7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#bb9af7"/></marker>
+<marker id="sbb9af7" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#bb9af7"/></marker>
+<marker id="a7dcfff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7dcfff"/></marker>
+<marker id="s7dcfff" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#7dcfff"/></marker>
+<marker id="a8b93b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b93b8"/></marker>
+<marker id="s8b93b8" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#8b93b8"/></marker>
+<marker id="ac0caf5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0caf5"/></marker>
+<marker id="sc0caf5" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#c0caf5"/></marker>
+</defs>
+<rect x="0" y="0" width="1500" height="1150" rx="0" fill="#1a1b26" stroke="#1a1b26" stroke-width="0"/>
+<text x="20" y="36" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="20" fill="#c0caf5" font-weight="bold" text-anchor="start">Aperture1 flight software — process layout</text>
+<rect x="20" y="56" width="1180" height="860" rx="12" fill="#1f2335" stroke="#565f89" stroke-width="2"/>
+<text x="40" y="84" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="15" fill="#c0caf5" font-weight="bold" text-anchor="start">Payload computer A</text>
+<text x="230" y="84" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#8b93b8" font-weight="normal" text-anchor="start">computer B runs the same processes with its own cameras and PM hardware; both see the FSM and gyro</text>
+<rect x="50" y="100" width="160" height="50" rx="6" fill="#3b4a3a" stroke="#9ece6a" stroke-width="1.2"/>
+<text x="130.0" y="129.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="bold" text-anchor="middle">FSM serial</text>
+<rect x="230" y="100" width="160" height="50" rx="6" fill="#3b4a3a" stroke="#9ece6a" stroke-width="1.2"/>
+<text x="310.0" y="129.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="bold" text-anchor="middle">Gyro serial</text>
+<rect x="470" y="100" width="140" height="50" rx="6" fill="#3b4a3a" stroke="#9ece6a" stroke-width="1.2"/>
+<text x="540.0" y="123.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="bold" text-anchor="middle">Camera A</text>
+<text x="540.0" y="138.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#8b93b8" font-weight="normal" text-anchor="middle">IMX455 · V4L2</text>
+<rect x="630" y="100" width="140" height="50" rx="6" fill="#3b4a3a" stroke="#9ece6a" stroke-width="1.2"/>
+<text x="700.0" y="123.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="bold" text-anchor="middle">Camera B</text>
+<text x="700.0" y="138.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#8b93b8" font-weight="normal" text-anchor="middle">IMX455 · V4L2</text>
+<text x="810" y="116" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#7dcfff" font-weight="normal" text-anchor="start">Each camera is claimed by one role</text>
+<text x="810" y="134" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#7dcfff" font-weight="normal" text-anchor="start">process at a time, per the active</text>
+<text x="810" y="152" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#7dcfff" font-weight="normal" text-anchor="start">camera assignment epoch.</text>
+<rect x="50" y="200" width="360" height="170" rx="8" fill="#24283b" stroke="#565f89" stroke-width="1.5"/>
+<text x="64" y="224" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="15" fill="#c0caf5" font-weight="bold" text-anchor="start">stabilization</text>
+<text x="192.9" y="224" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#8b93b8" font-weight="normal" text-anchor="start">guidance loop</text>
+<rect x="309" y="209" width="87" height="20" rx="10" fill="#1a1b26" stroke="#bb9af7" stroke-width="1.3"/>
+<text x="352.3" y="223" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#bb9af7" font-weight="normal" text-anchor="middle">PUB metrics</text>
+<text x="64" y="250" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">acquire + timestamp → centroid covariance</text>
+<text x="64" y="269" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">→ control loop → FSM command</text>
+<text x="64" y="288" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">commands FSM only while holding guide role</text>
+<text x="64" y="307" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">tee FSM / gyro samples (never blocks loop)</text>
+<rect x="64" y="340" width="60" height="20" rx="10" fill="#1a1b26" stroke="#7aa2f7" stroke-width="1.3"/>
+<text x="94.1" y="354" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#7aa2f7" font-weight="normal" text-anchor="middle">REP cmd</text>
+<rect x="130.2" y="340" width="93" height="20" rx="10" fill="#1a1b26" stroke="#9ece6a" stroke-width="1.3"/>
+<text x="176.79999999999998" y="354" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#9ece6a" font-weight="normal" text-anchor="middle">PUB gyro/FSM</text>
+<rect x="450" y="200" width="320" height="170" rx="8" fill="#24283b" stroke="#9ece6a" stroke-width="2.5"/>
+<text x="464" y="224" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="15" fill="#c0caf5" font-weight="bold" text-anchor="start">astrometric</text>
+<text x="574.3" y="224" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#8b93b8" font-weight="normal" text-anchor="start">attitude</text>
+<rect x="669" y="209" width="87" height="20" rx="10" fill="#1a1b26" stroke="#bb9af7" stroke-width="1.3"/>
+<text x="712.3" y="223" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#bb9af7" font-weight="normal" text-anchor="middle">PUB metrics</text>
+<text x="464" y="250" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">acquire + timestamp → stellar centroids</text>
+<text x="464" y="269" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">→ astrometry → fused attitude</text>
+<text x="464" y="288" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">FSM state corrects pointing</text>
+<text x="464" y="307" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">gyro propagates between images</text>
+<rect x="464" y="340" width="60" height="20" rx="10" fill="#1a1b26" stroke="#7aa2f7" stroke-width="1.3"/>
+<text x="494.1" y="354" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#7aa2f7" font-weight="normal" text-anchor="middle">REP cmd</text>
+<rect x="530.2" y="340" width="93" height="20" rx="10" fill="#1a1b26" stroke="#9ece6a" stroke-width="1.3"/>
+<text x="576.8000000000001" y="354" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#9ece6a" font-weight="normal" text-anchor="middle">SUB gyro/FSM</text>
+<rect x="629.4000000000001" y="340" width="60" height="20" rx="10" fill="#1a1b26" stroke="#f7768e" stroke-width="1.3"/>
+<text x="659.5000000000001" y="354" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#f7768e" font-weight="normal" text-anchor="middle">PUB P2S</text>
+<rect x="810" y="200" width="360" height="170" rx="8" fill="#24283b" stroke="#9ece6a" stroke-width="2.5"/>
+<text x="824" y="224" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="15" fill="#c0caf5" font-weight="bold" text-anchor="start">science</text>
+<text x="897.1" y="224" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#8b93b8" font-weight="normal" text-anchor="start">scheduled FITS capture</text>
+<rect x="1069" y="209" width="87" height="20" rx="10" fill="#1a1b26" stroke="#bb9af7" stroke-width="1.3"/>
+<text x="1112.3" y="223" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#bb9af7" font-weight="normal" text-anchor="middle">PUB metrics</text>
+<text x="824" y="250" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">bind one local camera + timed exposure</text>
+<text x="824" y="269" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">→ encode / store to disk</text>
+<text x="824" y="288" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">sensor monitoring</text>
+<rect x="824" y="340" width="60" height="20" rx="10" fill="#1a1b26" stroke="#7aa2f7" stroke-width="1.3"/>
+<text x="854.1" y="354" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#7aa2f7" font-weight="normal" text-anchor="middle">REP cmd</text>
+<rect x="890.2" y="340" width="80" height="20" rx="10" fill="#1a1b26" stroke="#e0af68" stroke-width="1.3"/>
+<text x="930.2" y="354" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#e0af68" font-weight="normal" text-anchor="middle">REQ fileio</text>
+<rect x="50" y="440" width="360" height="150" rx="8" fill="#24283b" stroke="#565f89" stroke-width="1.5"/>
+<text x="64" y="464" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="15" fill="#c0caf5" font-weight="bold" text-anchor="start">personality</text>
+<text x="174.3" y="464" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#8b93b8" font-weight="normal" text-anchor="start">PM subsystem</text>
+<rect x="309" y="449" width="87" height="20" rx="10" fill="#1a1b26" stroke="#bb9af7" stroke-width="1.3"/>
+<text x="352.3" y="463" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#bb9af7" font-weight="normal" text-anchor="middle">PUB metrics</text>
+<text x="64" y="490" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">sole owner of this computer's PM interfaces</text>
+<text x="64" y="509" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">FSM/gyro phasing ~10 Hz, latest sample</text>
+<text x="64" y="528" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">thermal control, independent limits</text>
+<text x="64" y="547" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">LASP interface</text>
+<rect x="64" y="560" width="60" height="20" rx="10" fill="#1a1b26" stroke="#7aa2f7" stroke-width="1.3"/>
+<text x="94.1" y="574" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#7aa2f7" font-weight="normal" text-anchor="middle">REP cmd</text>
+<rect x="130.2" y="560" width="67" height="20" rx="10" fill="#1a1b26" stroke="#9ece6a" stroke-width="1.3"/>
+<text x="163.6" y="574" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#9ece6a" font-weight="normal" text-anchor="middle">SUB gyro</text>
+<rect x="450" y="440" width="320" height="150" rx="8" fill="#24283b" stroke="#565f89" stroke-width="1.5"/>
+<text x="464" y="464" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="15" fill="#c0caf5" font-weight="bold" text-anchor="start">conductor</text>
+<text x="555.7" y="464" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#8b93b8" font-weight="normal" text-anchor="start">coordination</text>
+<rect x="669" y="449" width="87" height="20" rx="10" fill="#1a1b26" stroke="#bb9af7" stroke-width="1.3"/>
+<text x="712.3" y="463" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#bb9af7" font-weight="normal" text-anchor="middle">PUB metrics</text>
+<text x="464" y="490" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">main execution loop</text>
+<text x="464" y="509" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">camera role assignment + epoch</text>
+<text x="464" y="528" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">mode and fault management</text>
+<rect x="464" y="560" width="54" height="20" rx="10" fill="#1a1b26" stroke="#7aa2f7" stroke-width="1.3"/>
+<text x="490.8" y="574" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#7aa2f7" font-weight="normal" text-anchor="middle">REP SC</text>
+<rect x="523.6" y="560" width="60" height="20" rx="10" fill="#1a1b26" stroke="#7aa2f7" stroke-width="1.3"/>
+<text x="553.7" y="574" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#7aa2f7" font-weight="normal" text-anchor="middle">REQ cmd</text>
+<rect x="810" y="440" width="360" height="150" rx="8" fill="#24283b" stroke="#9ece6a" stroke-width="2.5"/>
+<text x="824" y="464" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="15" fill="#c0caf5" font-weight="bold" text-anchor="start">xcomm</text>
+<text x="878.5" y="464" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#8b93b8" font-weight="normal" text-anchor="start">uplink / downlink</text>
+<rect x="1069" y="449" width="87" height="20" rx="10" fill="#1a1b26" stroke="#bb9af7" stroke-width="1.3"/>
+<text x="1112.3" y="463" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#bb9af7" font-weight="normal" text-anchor="middle">PUB metrics</text>
+<text x="824" y="490" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">file I/O service for every process</text>
+<text x="824" y="509" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">put/get files and query queue metadata</text>
+<text x="824" y="528" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">owns payload disk</text>
+<rect x="824" y="560" width="80" height="20" rx="10" fill="#1a1b26" stroke="#e0af68" stroke-width="1.3"/>
+<text x="864.0" y="574" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#e0af68" font-weight="normal" text-anchor="middle">REP fileio</text>
+<rect x="50" y="650" width="360" height="150" rx="8" fill="#24283b" stroke="#9ece6a" stroke-width="2.5"/>
+<text x="64" y="674" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="15" fill="#c0caf5" font-weight="bold" text-anchor="start">manager</text>
+<text x="137.10000000000002" y="674" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#8b93b8" font-weight="normal" text-anchor="start">process lifecycle</text>
+<rect x="309" y="659" width="87" height="20" rx="10" fill="#1a1b26" stroke="#bb9af7" stroke-width="1.3"/>
+<text x="352.3" y="673" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#bb9af7" font-weight="normal" text-anchor="middle">PUB metrics</text>
+<text x="64" y="700" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">start / stop / restart units over systemd D-Bus</text>
+<text x="64" y="719" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">sample local host-health metrics</text>
+<text x="64" y="738" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">republish comms / timebase / fault values</text>
+<text x="64" y="757" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">stage releases; roll back on failed health</text>
+<rect x="64" y="770" width="54" height="20" rx="10" fill="#1a1b26" stroke="#7aa2f7" stroke-width="1.3"/>
+<text x="90.8" y="784" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#7aa2f7" font-weight="normal" text-anchor="middle">REP SC</text>
+<rect x="123.6" y="770" width="80" height="20" rx="10" fill="#1a1b26" stroke="#e0af68" stroke-width="1.3"/>
+<text x="163.6" y="784" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#e0af68" font-weight="normal" text-anchor="middle">REQ fileio</text>
+<rect x="450" y="650" width="320" height="150" rx="8" fill="#24283b" stroke="#565f89" stroke-width="1.5"/>
+<text x="464" y="674" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="15" fill="#c0caf5" font-weight="bold" text-anchor="start">comms</text>
+<text x="518.5" y="674" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#8b93b8" font-weight="normal" text-anchor="start">spacecraft link</text>
+<rect x="669" y="659" width="87" height="20" rx="10" fill="#1a1b26" stroke="#bb9af7" stroke-width="1.3"/>
+<text x="712.3" y="673" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#bb9af7" font-weight="normal" text-anchor="middle">PUB metrics</text>
+<text x="464" y="700" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">sole SC TCP interface</text>
+<text x="464" y="719" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">routes incoming messages by type</text>
+<text x="464" y="738" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">outgoing P2S queue (attitude, telemetry, fault)</text>
+<rect x="464" y="770" width="54" height="20" rx="10" fill="#1a1b26" stroke="#7aa2f7" stroke-width="1.3"/>
+<text x="490.8" y="784" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#7aa2f7" font-weight="normal" text-anchor="middle">REQ SC</text>
+<rect x="523.6" y="770" width="60" height="20" rx="10" fill="#1a1b26" stroke="#f7768e" stroke-width="1.3"/>
+<text x="553.7" y="784" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#f7768e" font-weight="normal" text-anchor="middle">SUB P2S</text>
+<rect x="810" y="650" width="360" height="150" rx="8" fill="#24283b" stroke="#9ece6a" stroke-width="2.5"/>
+<text x="824" y="674" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="15" fill="#c0caf5" font-weight="bold" text-anchor="start">telemetry</text>
+<text x="915.7" y="674" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#8b93b8" font-weight="normal" text-anchor="start">telemetry handler</text>
+<text x="824" y="700" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">collects metric snapshots and events</text>
+<text x="824" y="719" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">P2S TELEMETRY_UPDATE, FAULT → comms</text>
+<text x="824" y="738" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">10-minute summary files → xcomm</text>
+<rect x="824" y="770" width="87" height="20" rx="10" fill="#1a1b26" stroke="#bb9af7" stroke-width="1.3"/>
+<text x="867.3" y="784" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#bb9af7" font-weight="normal" text-anchor="middle">SUB metrics</text>
+<rect x="916.6" y="770" width="60" height="20" rx="10" fill="#1a1b26" stroke="#f7768e" stroke-width="1.3"/>
+<text x="946.7" y="784" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#f7768e" font-weight="normal" text-anchor="middle">PUB P2S</text>
+<rect x="982.8000000000001" y="770" width="80" height="20" rx="10" fill="#1a1b26" stroke="#e0af68" stroke-width="1.3"/>
+<text x="1022.8000000000001" y="784" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#e0af68" font-weight="normal" text-anchor="middle">REQ fileio</text>
+<ellipse cx="1120" cy="500" rx="26" ry="7" fill="#2f3549" stroke="#c0caf5" stroke-width="1.2"/>
+<path d="M1094,500 v30 a26,7 0 0 0 52,0 v-30" fill="#2f3549" stroke="#c0caf5" stroke-width="1.2"/>
+<text x="1120" y="524" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#c0caf5" font-weight="normal" text-anchor="middle">Disk</text>
+<polyline points="130,150 130,200" fill="none" stroke="#c0caf5" stroke-width="2" marker-end="url(#ac0caf5)" marker-start="url(#sc0caf5)"/>
+<polyline points="310,150 310,200" fill="none" stroke="#c0caf5" stroke-width="2" marker-end="url(#ac0caf5)"/>
+<polyline points="540,150 540,175" fill="none" stroke="#7dcfff" stroke-width="2" stroke-dasharray="5 4"/>
+<polyline points="700,150 700,175" fill="none" stroke="#7dcfff" stroke-width="2" stroke-dasharray="5 4"/>
+<polyline points="340,175 990,175" fill="none" stroke="#7dcfff" stroke-width="2" stroke-dasharray="5 4"/>
+<polyline points="340,175 340,200" fill="none" stroke="#7dcfff" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a7dcfff)"/>
+<polyline points="610,175 610,200" fill="none" stroke="#7dcfff" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a7dcfff)"/>
+<polyline points="990,175 990,200" fill="none" stroke="#7dcfff" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a7dcfff)"/>
+<polyline points="560,440 560,405" fill="none" stroke="#7aa2f7" stroke-width="2"/>
+<polyline points="330,405 990,405" fill="none" stroke="#7aa2f7" stroke-width="2"/>
+<polyline points="330,405 330,370" fill="none" stroke="#7aa2f7" stroke-width="2" marker-end="url(#a7aa2f7)"/>
+<polyline points="560,405 560,370" fill="none" stroke="#7aa2f7" stroke-width="2" marker-end="url(#a7aa2f7)"/>
+<polyline points="990,405 990,370" fill="none" stroke="#7aa2f7" stroke-width="2" marker-end="url(#a7aa2f7)"/>
+<text x="345" y="398" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#7aa2f7" font-weight="normal" text-anchor="start">commands (REQ/REP, timeouts)</text>
+<polyline points="450,515 410,515" fill="none" stroke="#7aa2f7" stroke-width="2" marker-end="url(#a7aa2f7)"/>
+<polyline points="410,290 450,290" fill="none" stroke="#9ece6a" stroke-width="2" marker-end="url(#a9ece6a)"/>
+<polyline points="130,370 130,440" fill="none" stroke="#9ece6a" stroke-width="2" marker-end="url(#a9ece6a)"/>
+<text x="138" y="412" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#9ece6a" font-weight="normal" text-anchor="start">gyro/FSM telem</text>
+<polyline points="770,330 790,330 790,680 770,680" fill="none" stroke="#f7768e" stroke-width="2" marker-end="url(#af7768e)"/>
+<text x="796" y="428" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#f7768e" font-weight="normal" text-anchor="start">attitude</text>
+<polyline points="1100,370 1100,440" fill="none" stroke="#e0af68" stroke-width="2" marker-end="url(#ae0af68)"/>
+<text x="1094" y="412" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#e0af68" font-weight="normal" text-anchor="end">path + metadata</text>
+<polyline points="450,725 410,725" fill="none" stroke="#7aa2f7" stroke-width="2" marker-end="url(#a7aa2f7)"/>
+<polyline points="850,590 850,620 330,620 330,650" fill="none" stroke="#e0af68" stroke-width="2" marker-end="url(#ae0af68)" marker-start="url(#se0af68)"/>
+<text x="338" y="642" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#e0af68" font-weight="normal" text-anchor="start">get binaries</text>
+<polyline points="560,650 560,590" fill="none" stroke="#7aa2f7" stroke-width="2" marker-end="url(#a7aa2f7)"/>
+<text x="566" y="642" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#7aa2f7" font-weight="normal" text-anchor="start">SC messages</text>
+<polyline points="810,725 770,725" fill="none" stroke="#f7768e" stroke-width="2" marker-end="url(#af7768e)"/>
+<polyline points="1100,650 1100,590" fill="none" stroke="#e0af68" stroke-width="2" marker-end="url(#ae0af68)"/>
+<text x="1106" y="626" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#e0af68" font-weight="normal" text-anchor="start">10-minute blocks</text>
+<rect x="450" y="960" width="320" height="120" rx="8" fill="#24283b" stroke="#9ece6a" stroke-width="1.5"/>
+<text x="464" y="984" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="15" fill="#c0caf5" font-weight="bold" text-anchor="start">Spacecraft</text>
+<text x="464" y="1006" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">→ S2P: spacecraft state</text>
+<text x="464" y="1025" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">→ S2P: task windows (+ assignment)</text>
+<text x="464" y="1044" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">← P2S: attitude, telemetry, fault</text>
+<text x="464" y="1066" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#8b93b8" font-weight="normal" text-anchor="start">same messages delivered to A and B</text>
+<polyline points="610,800 610,960" fill="none" stroke="#c0caf5" stroke-width="2" marker-end="url(#ac0caf5)" marker-start="url(#sc0caf5)"/>
+<text x="618" y="940" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#8b93b8" font-weight="normal" text-anchor="start">SC TCP</text>
+<ellipse cx="1290" cy="495" rx="44" ry="9" fill="#2f3549" stroke="#c0caf5" stroke-width="1.2"/>
+<path d="M1246,495 v40 a44,9 0 0 0 88,0 v-40" fill="#2f3549" stroke="#c0caf5" stroke-width="1.2"/>
+<text x="1290" y="525" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="bold" text-anchor="middle">XCOMM</text>
+<polyline points="1170,515 1246,515" fill="none" stroke="#e0af68" stroke-width="2" marker-end="url(#ae0af68)" marker-start="url(#se0af68)"/>
+<rect x="1230" y="56" width="250" height="310" rx="12" fill="#1f2335" stroke="#565f89" stroke-width="2"/>
+<text x="1246" y="84" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="15" fill="#c0caf5" font-weight="bold" text-anchor="start">Payload computer B</text>
+<rect x="1246" y="98" width="105" height="44" rx="6" fill="#3b4a3a" stroke="#9ece6a" stroke-width="1.2"/>
+<text x="1298.5" y="118.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="bold" text-anchor="middle">Camera A</text>
+<text x="1298.5" y="133.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#8b93b8" font-weight="normal" text-anchor="middle">IMX455</text>
+<rect x="1361" y="98" width="105" height="44" rx="6" fill="#3b4a3a" stroke="#9ece6a" stroke-width="1.2"/>
+<text x="1413.5" y="118.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="12" fill="#c0caf5" font-weight="bold" text-anchor="middle">Camera B</text>
+<text x="1413.5" y="133.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10" fill="#8b93b8" font-weight="normal" text-anchor="middle">IMX455</text>
+<text x="1250" y="170" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">stabilization</text>
+<text x="1250" y="191" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">astrometric</text>
+<text x="1250" y="212" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">science</text>
+<text x="1250" y="233" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">personality</text>
+<text x="1250" y="254" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">conductor</text>
+<text x="1250" y="275" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">xcomm</text>
+<text x="1250" y="296" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">comms</text>
+<text x="1250" y="317" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">telemetry</text>
+<text x="1250" y="338" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" fill="#c0caf5" font-weight="normal" text-anchor="start">manager</text>
+<text x="1356" y="394" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#8b93b8" font-weight="normal" text-anchor="middle">inter-computer link</text>
+<text x="1356" y="410" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#8b93b8" font-weight="normal" text-anchor="middle">health, assignment epoch</text>
+<polyline points="740,960 740,940 1440,940 1440,366" fill="none" stroke="#c0caf5" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ac0caf5)"/>
+<text x="1250" y="934" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#8b93b8" font-weight="normal" text-anchor="start">SC TCP to computer B</text>
+<rect x="20" y="940" width="410" height="190" rx="8" fill="#24283b" stroke="#565f89" stroke-width="1.5"/>
+<text x="36" y="964" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="13" fill="#c0caf5" font-weight="bold" text-anchor="start">Legend</text>
+<polyline points="36,984 76,984" fill="none" stroke="#7aa2f7" stroke-width="2" marker-end="url(#a7aa2f7)"/>
+<text x="86" y="988" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#c0caf5" font-weight="normal" text-anchor="start">request/reply (arrow points from client to server)</text>
+<polyline points="36,1004 76,1004" fill="none" stroke="#9ece6a" stroke-width="2" marker-end="url(#a9ece6a)"/>
+<text x="86" y="1008" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#c0caf5" font-weight="normal" text-anchor="start">PUB/SUB stream</text>
+<polyline points="36,1024 76,1024" fill="none" stroke="#f7768e" stroke-width="2" marker-end="url(#af7768e)"/>
+<text x="86" y="1028" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#c0caf5" font-weight="normal" text-anchor="start">P2S messages to comms (cfl-ad-interface types)</text>
+<polyline points="36,1044 76,1044" fill="none" stroke="#e0af68" stroke-width="2" marker-end="url(#ae0af68)"/>
+<text x="86" y="1048" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#c0caf5" font-weight="normal" text-anchor="start">file I/O with xcomm (REQ/REP; paths, not pixels)</text>
+<polyline points="36,1064 76,1064" fill="none" stroke="#7dcfff" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a7dcfff)"/>
+<text x="86" y="1068" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#c0caf5" font-weight="normal" text-anchor="start">camera claim (per assignment epoch)</text>
+<rect x="36" y="1082" width="87" height="20" rx="10" fill="#1a1b26" stroke="#bb9af7" stroke-width="1.3"/>
+<text x="79.3" y="1096" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" fill="#bb9af7" font-weight="normal" text-anchor="middle">PUB metrics</text>
+<text x="132" y="1096" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#c0caf5" font-weight="normal" text-anchor="start">connects to telemetry's single bound metrics SUB endpoint</text>
+<rect x="36" y="1110" width="40" height="16" rx="4" fill="#24283b" stroke="#9ece6a" stroke-width="2.5"/>
+<text x="86" y="1122" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" fill="#c0caf5" font-weight="normal" text-anchor="start">beta implementation on main</text>
+</svg>
