@@ -34,9 +34,11 @@ NODES = {
     "astrometric": (450, 200), "science": (810, 200),
     "personality": (50, 440), "conductor": (450, 440),
     "xcomm": (810, 440), "comms": (450, 650), "spacecraft": (450, 960),
+    "gyro_pub": (130.2, 340),
 }
 ROUTES = {
     "gyro": "310,150 310,200",
+    "fsm": "130,150 130,200",
     "gyro_fsm": "410,290 450,290",
     "phase": "130,370 130,440",
     "attitude": "770,330 790,330 790,680 770,680",
@@ -86,7 +88,7 @@ class FlowScene(Scene):
         self.highlight = None
         self.leader = None
 
-    def explain(self, node, heading, lines, morph_line=None):
+    def node_outline(self, node):
         origin = NODES[node]
         rect = next(element for element in self.root.findall("svg:rect", NS)
                     if (float(element.get("x")), float(element.get("y"))) == origin)
@@ -95,11 +97,15 @@ class FlowScene(Scene):
         if color == "#565f89":
             color = BLUE
         center = self.point(origin[0] + width / 2, origin[1] + height / 2)
-        highlight = RoundedRectangle(
+        return RoundedRectangle(
             width=width * self.scale, height=height * self.scale,
             corner_radius=float(rect.get("rx")) * self.scale,
             stroke_color=color, stroke_width=4,
         ).move_to(center)
+
+    def explain(self, node, heading, lines, morph_line=None):
+        highlight = self.node_outline(node)
+        color = highlight.get_stroke_color()
         heading_text = label(heading, 24, color)
         values = VGroup(*(label(line, 22) for line in lines)).arrange(DOWN, buff=0.24)
         content = VGroup(heading_text, values).arrange(DOWN, buff=0.4)
@@ -126,7 +132,7 @@ class FlowScene(Scene):
         self.current, self.highlight, self.leader = content, highlight, leader
         self.wait(1.7)
 
-    def transfer(self, route, text, reverse=False):
+    def route_path(self, route, reverse=False):
         keys = ROUTES[route].split("|")
         elements = [next(element for element in self.root.findall("svg:polyline", NS)
                          if element.get("points") == key) for key in keys]
@@ -144,14 +150,40 @@ class FlowScene(Scene):
         if reverse:
             points.reverse()
         color = elements[0].get("stroke")
-        path = VMobject(stroke_color=color, stroke_width=5).set_points_as_corners(
+        return VMobject(stroke_color=color, stroke_width=5).set_points_as_corners(
             [self.point(x, y) for x, y in points])
+
+    def packet(self, text, color):
         payload = label(text, 13, color)
         payload.add_to_back(BackgroundRectangle(payload, color=BG, fill_opacity=1, buff=0.05))
+        return payload
+
+    def transfer(self, route, text, reverse=False):
+        path = self.route_path(route, reverse)
+        payload = self.packet(text, path.get_stroke_color())
         payload.move_to(path.get_start())
         self.play(Create(path), FadeIn(payload), run_time=0.5)
         self.play(MoveAlongPath(payload, path), run_time=1.8)
         self.play(FadeOut(payload), FadeOut(path), run_time=0.3)
+
+    def publish_gyro_fsm(self):
+        """Copy one PUB packet onto both drawn subscriber links simultaneously."""
+        paths = [self.route_path(route) for route in ("gyro_fsm", "phase")]
+        payload = self.packet("gyro + FSM", GREEN)
+        payload.move_to(self.node_outline("gyro_pub").get_center())
+        self.play(FadeIn(payload))
+        self.wait(0.7)
+        copies = [payload, payload.copy()]
+        self.add(copies[1])
+        self.play(*(packet.animate.move_to(path.get_start())
+                    for packet, path in zip(copies, paths)), run_time=0.8)
+        self.play(*(Create(path) for path in paths), run_time=0.4)
+        self.play(*(MoveAlongPath(packet, path) for packet, path in zip(copies, paths)),
+                  run_time=2.2)
+        self.play(*(Create(self.node_outline(node))
+                    for node in ("astrometric", "personality")), run_time=0.5)
+        self.wait(2)
+        self.play(*(FadeOut(item) for item in [*copies, *paths]), run_time=0.3)
 
     def finish(self):
         self.wait(2)
