@@ -2,16 +2,18 @@
 
 [Manim](https://www.manim.community/) animations visualizing algorithms and concepts
 used in Cosmic Frontier Labs' tracking work — pointing error, ICP point-cloud alignment,
-MONOCLE fine-guidance tracking, and the zodiacal plate solver.
+MONOCLE fine-guidance tracking, the zodiacal plate solver, thermal control, and flight software data flow.
 
 ## Prerequisites
 
 - Python (version pinned in `.python-version`)
 - [uv](https://docs.astral.sh/uv/) (Python package manager)
 - A LaTeX toolchain (some scenes use `MathTex`) plus `ffmpeg`, `libcairo2-dev`,
-  `libpango1.0-dev`. On Debian/Ubuntu:
+  `libpango1.0-dev`, and the Noto Sans and DejaVu fonts the text scenes ask for
+  (Pango silently substitutes another face if they are missing). On Debian/Ubuntu:
   ```bash
   sudo apt-get install ffmpeg dvisvgm libcairo2-dev libpango1.0-dev \
+    fonts-noto-core fonts-dejavu-core inkscape \
     texlive texlive-latex-extra texlive-fonts-extra \
     texlive-latex-recommended texlive-science texlive-fonts-recommended tipa
   ```
@@ -88,6 +90,87 @@ the geometric hash code, and the kd-tree nearest-neighbour match.
 
 ```bash
 uv run manim -pql zodiacal_solver.py ZodiacalSolver
+```
+
+### NSV-502 Heater Control (`thermal_control.py`)
+
+Walks the window-mask heater loop that `pm_mask_loop` runs on the NSV-502 personality
+module, in the order the data flows every 500 ms frame:
+
+1. The frame: eight 62.5 ms windows, one mask bit per window per heater line, staged any
+   time and latched at window 0, drawn as the current waveform of one line.
+2. Many channels: each line's on/off sequence scaled to its own power (the loop knows every
+   resistance), summed per window into the supply's power envelope, and the line cap that
+   keeps that envelope under the budget.
+3. RTD to PI: temperature error to duty percentage, with the integral term bounded to
+   the actuator range.
+4. Duty to windows with a balance: the part of a window a heater is owed or was granted
+   early is carried into the next frame and the request rounds at half a window, so 30 %
+   really is 2.4 windows on average and the balance stays within half a window either way.
+5. Scheduling under a power cap: whole windows placed round-robin into the least-loaded
+   window, never above the cap of lines per window, rotated frame to frame.
+6. Clipping and integrator pause: when the cap grants less than asked, the integrator holds
+   instead of counting error the heater was never allowed to act on.
+7. The closed loop.
+
+The control math is a direct port of the `heater-schedule` crate in `tracking-test-bench`,
+so the numbers on screen are the ones the hardware loop produces. No LaTeX is needed for
+this scene.
+
+- `ThermalControl` — the full walkthrough (about 3 min)
+
+```bash
+uv run manim -pql thermal_control.py ThermalControl
+```
+
+### FSW data flow (`fsw-dataflow/`)
+
+Five scenes follow the flight process layout, with worked values moving along its
+links and callouts anchored to each process. The base figure is copied unchanged
+from aperture1-fsw `docs/plans/figures/fsw-architecture.svg` at commit
+`8d2c22758ff9220e466f88cd78539813a3166846`. Inkscape outlines its text and caches
+the static layout under `media/`; source paths and calculations remain in the
+scene docstrings. These scenes do not need LaTeX.
+
+`GyroToLos` follows gyro angular increments through stabilization, the conversion
+to rates over a control tick, and publication to astrometric propagation.
+
+```bash
+uv run manim -pql fsw-dataflow/gyro_los.py GyroToLos
+```
+
+`FgsFusion` transforms pixel offsets into camera and boresight angles, then follows
+camera measurements and gyro samples into the fused attitude.
+
+```bash
+uv run manim -pql fsw-dataflow/fgs_fusion.py FgsFusion
+```
+
+`AstrometryToAd` carries full-frame readout and exposure-centre timing through
+astrometry, P2S publication, comms and the spacecraft TCP link.
+
+```bash
+uv run manim -pql fsw-dataflow/astrometry_ad.py AstrometryToAd
+```
+
+`SpacecraftToHint` decodes a spacecraft timestamp and follows state through comms
+and conductor to the astrometric pointing hint.
+
+```bash
+uv run manim -pql fsw-dataflow/spacecraft_hint.py SpacecraftToHint
+```
+
+`GyroPhaseClock` follows gyro phase samples into personality, where counts unwrap,
+average and become a clock-period correction for the shared sync divider.
+
+```bash
+uv run manim -pql fsw-dataflow/gyro_phase_clock.py GyroPhaseClock
+```
+
+Render all five from the repo root:
+
+```bash
+uv run python fsw-dataflow/render_all.py --quality l
 ```
 
 ## Supporting Scripts (not manim scenes)

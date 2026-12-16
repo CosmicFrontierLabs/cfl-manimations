@@ -23,6 +23,9 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             ffmpeg \
             dvisvgm \
+            inkscape \
+            fonts-noto-core \
+            fonts-dejavu-core \
             libcairo2-dev \
             libpango1.0-dev \
             texlive \
@@ -53,6 +56,12 @@ jobs:
             "monocle_tracking.py MonocleTracking"
             "monocle_tracking.py MonocleStateFlow"
             "zodiacal_solver.py ZodiacalSolver"
+            "thermal_control.py ThermalControl"
+            "fsw-dataflow/gyro_los.py GyroToLos"
+            "fsw-dataflow/fgs_fusion.py FgsFusion"
+            "fsw-dataflow/astrometry_ad.py AstrometryToAd"
+            "fsw-dataflow/spacecraft_hint.py SpacecraftToHint"
+            "fsw-dataflow/gyro_phase_clock.py GyroPhaseClock"
           )
           fail=0
           for s in "${scenes[@]}"; do
@@ -72,7 +81,7 @@ jobs:
 
       - name: Upload rendered videos
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rendered-animations
           path: media/videos/**/*.mp4
