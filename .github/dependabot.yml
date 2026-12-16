@@ -1,0 +1,10 @@
+version: 2
+updates:
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    ignore:
+      # Pillow 13 breaks Image.fromarray with "Invalid mode for data type" under locked Manim.
+      - dependency-name: "pillow"
+        update-types: ["version-update:semver-major"]
