@@ -132,8 +132,10 @@ from aperture1-fsw `docs/plans/figures/fsw-architecture.svg` at commit
 the static layout under `media/`; source paths and calculations remain in the
 scene docstrings. These scenes do not need LaTeX.
 
-`GyroToLos` follows gyro angular increments through stabilization, the conversion
-to rates over a control tick, and publication to astrometric propagation.
+`GyroToLos` follows gyro angular increments through stabilization into a rate and
+an opposing FSM command, before a camera frame arrives. One PUB packet then fans
+out simultaneously to astrometric for attitude propagation and personality for
+the phase clock.
 
 ```bash
 uv run manim -pql fsw-dataflow/gyro_los.py GyroToLos
